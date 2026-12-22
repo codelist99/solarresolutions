@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Lead Admin | Solar Resolution Center</title>
+    <link rel="stylesheet" href="/admin.css">
+    <script src="/admin.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section id="login-view" class="login-shell">
+        <form id="login-form" class="login-card">
+          <span class="logo-panel"><img src="/wp-content/uploads/2026/08/logo-new-white.webp" alt="Solar Resolution Center" width="300" height="41"></span>
+          <div>
+            <p class="eyebrow">Secure administration</p>
+            <h1>Lead Admin</h1>
+            <p class="muted">Enter the admin password to view survey submissions.</p>
+          </div>
+          <label>
+            Admin password
+            <input id="password" type="password" autocomplete="current-password" required autofocus>
+          </label>
+          <button type="submit" class="primary-button">Open Lead Admin</button>
+          <p id="login-error" class="error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="admin-view" class="admin-shell" hidden>
+        <header class="topbar">
+          <div class="brand-row">
+            <span class="logo-panel"><img src="/wp-content/uploads/2026/08/logo-new-white.webp" alt="Solar Resolution Center" width="300" height="41"></span>
+            <div>
+              <p class="eyebrow">Solar Resolution Center</p>
+              <h1>Lead Admin</h1>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button id="refresh-button" type="button" class="secondary-button">Refresh</button>
+            <button id="export-button" type="button" class="secondary-button">Export CSV</button>
+            <button id="logout-button" type="button" class="text-button">Log out</button>
+          </div>
+        </header>
+
+        <section class="stats-grid" aria-label="Lead totals">
+          <article class="stat-card">
+            <span>Total leads</span>
+            <strong id="stat-total">—</strong>
+          </article>
+          <article class="stat-card">
+            <span>Received today</span>
+            <strong id="stat-today">—</strong>
+          </article>
+          <article class="stat-card accent-card">
+            <span>Likely qualified</span>
+            <strong id="stat-qualified">—</strong>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-toolbar">
+            <form id="search-form" class="search-form" role="search">
+              <label class="sr-only" for="search">Search leads</label>
+              <input id="search" type="search" placeholder="Search name, email, phone, answer, or status">
+              <button type="submit" class="primary-button">Search</button>
+            </form>
+            <p id="result-count" class="result-count"></p>
+          </div>
+
+          <div id="admin-message" class="notice" role="status" hidden></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Received</th>
+                  <th>Lead</th>
+                  <th>Contact</th>
+                  <th>Survey summary</th>
+                  <th>Status</th>
+                  <th><span class="sr-only">Details</span></th>
+                </tr>
+              </thead>
+              <tbody id="lead-rows"></tbody>
+            </table>
+            <div id="empty-state" class="empty-state" hidden>
+              <h2>No leads found</h2>
+              <p>New survey submissions will appear here automatically.</p>
+            </div>
+          </div>
+
+          <footer class="pagination">
+            <button id="previous-button" type="button" class="secondary-button">Previous</button>
+            <span id="page-label">Page 1</span>
+            <button id="next-button" type="button" class="secondary-button">Next</button>
+          </footer>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

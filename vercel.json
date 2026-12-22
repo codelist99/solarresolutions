@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/", "destination": "/scrc-search/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/scrc-search", "destination": "/index.html" },
+    { "source": "/scrc-search/", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/admin/", "destination": "/admin.html" },
+    { "source": "/privacy-policy", "destination": "https://lp.solarresolutioncenter.com/privacy-policy/" },
+    { "source": "/privacy-policy/", "destination": "https://lp.solarresolutioncenter.com/privacy-policy/" },
+    { "source": "/terms-of-use", "destination": "https://lp.solarresolutioncenter.com/terms-of-use/" },
+    { "source": "/terms-of-use/", "destination": "https://lp.solarresolutioncenter.com/terms-of-use/" },
+    { "source": "/wp-admin/admin-ajax.php", "destination": "https://lp.solarresolutioncenter.com/wp-admin/admin-ajax.php" }
+  ],
+  "headers": [
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    }
+  ]
+}
